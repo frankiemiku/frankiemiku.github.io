@@ -1,0 +1,5 @@
+# Se trovi una vulnerabilità in questo sito, scrivimi qui.
+Contact: mailto:frankiezambetta@proton.me
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: it, en
+Canonical: https://frankiemiku.github.io/.well-known/security.txt

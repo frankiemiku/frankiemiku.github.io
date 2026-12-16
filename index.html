@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sicurezza: il sito può caricare solo i propri file (niente script o stili da altri siti)
+       e non dice ai siti esterni da quale pagina arriva chi clicca un link -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="darkreader-lock">
+  <title>Frankie Zambetta</title>
+  <meta name="description" content="Frankie Zambetta studia Informatica all'Università di Bari. Cybersecurity, sicurezza di rete e Linux.">
+  <!-- Anteprima quando il link viene condiviso (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frankie Zambetta">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Frankie Zambetta">
+  <meta property="og:description" content="Frankie Zambetta studia Informatica all'Università di Bari. Cybersecurity, sicurezza di rete e Linux.">
+  <meta property="og:url" content="https://frankiemiku.github.io/">
+  <meta property="og:image" content="https://frankiemiku.github.io/img/anteprima.png?v=4">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frankie Zambetta: Informatica, cybersecurity e Linux, in una finestra verde acqua e rosa con la mia foto.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="style.css?v=11">
+  <script src="script.js?v=11" defer></script>
+</head>
+<body>
+  <nav class="vetro barra" aria-label="Pagine del sito">
+    <a class="marchio" href="index.html" aria-label="Frankie Zambetta"><img src="img/favicon.svg" alt=""><span>Frankie Zambetta</span><small lang="ja">ホームページ</small></a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+
+  <!-- Nastro scorrevole: il testo è ripetuto due volte per un giro senza stacchi -->
+  <div class="nastro" aria-hidden="true"><div><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span></div></div>
+
+  <!-- Due colonne come un profilo MySpace: a sinistra chi sono, a destra il resto -->
+  <main class="profilo">
+    <div class="colonna">
+      <section class="vetro">
+        <div class="corpo">
+          <div class="identita">
+            <div class="avatar" role="img" aria-label="Foto profilo di Frankie"></div>
+            <div>
+              <h1>Frankie Zambetta</h1>
+              <p>Informatica all'Università di Bari</p>
+            </div>
+          </div>
+          <ul class="etichette" aria-label="Interessi principali">
+            <li>Cybersecurity</li>
+            <li>Linux</li>
+          </ul>
+          <dl class="dati">
+            <dt>Studio</dt><dd>Informatica, 2° anno</dd>
+            <dt>Università</dt><dd>Bari Aldo Moro</dd>
+            <dt>Linguaggi</dt><dd>C, <span class="unito">C++</span></dd>
+            <dt>Sistema</dt><dd>Arch Linux e Hyprland</dd>
+            <dt>Lingue</dt><dd>Italiano, inglese, giapponese</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Contatta Frankie <span lang="ja" aria-hidden="true">連絡</span></h2>
+        <div class="corpo">
+          <div class="bottoni impilati">
+            <a class="bottone pieno" href="mailto:frankiezambetta@proton.me">Scrivi un'email</a>
+            <button class="bottone" id="copia" type="button" data-email="frankiezambetta@proton.me">Copia l'email</button>
+            <a class="bottone" href="https://www.linkedin.com/in/frankie-zambetta-75b3991b8/" rel="me">LinkedIn</a>
+          </div>
+          <p class="esito" id="esito" role="status"></p>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Indirizzo <span lang="ja" aria-hidden="true">URL</span></h2>
+        <div class="corpo">
+          <p class="campo">frankiemiku.github.io</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="colonna">
+      <section class="vetro">
+        <h2 class="fascia">Chi sono <span lang="ja" aria-hidden="true">自己紹介</span></h2>
+        <div class="corpo">
+          <p>Ciao, sono Frankie! <span class="kao" aria-hidden="true">(｡•ᴗ•｡)</span> Studio Informatica all'Università di Bari e sono al secondo anno.</p>
+          <p>Voglio specializzarmi in cybersecurity, in particolare nella sicurezza di rete. Programmo in C e <span class="unito">C++</span>, e sono Arch Linux e Hyprland enjoyer.</p>
+          <p>Prima dell'università ho studiato 3D Art e ho fatto un tirocinio nello sviluppo di videogiochi. I&nbsp;lavori di quel periodo sono nel <a href="portfolio.html">portfolio</a>.</p>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Interessi <span lang="ja" aria-hidden="true">趣味</span></h2>
+        <div class="corpo">
+          <table class="tabella">
+            <tr><th scope="row">Cybersecurity</th><td>Soprattutto la sicurezza di rete.</td></tr>
+            <tr><th scope="row">Linux</th><td>Arch con Hyprland, tutti i giorni.</td></tr>
+            <tr><th scope="row">Game jam e CTF</th><td>Mi piace partecipare a entrambe. <span class="kao" aria-hidden="true">(`•ω•´)</span></td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Chi vorrei conoscere <span lang="ja" aria-hidden="true">募集中</span></h2>
+        <div class="corpo">
+          <p>Persone con cui fare una CTF o una game jam, o con cui iniziare un progetto insieme. <span class="kao" aria-hidden="true">(^▽^)/</span></p>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Progetti <span lang="ja" aria-hidden="true">作品</span></h2>
+        <div class="corpo">
+          <div class="anteprime">
+            <a class="anteprima" href="portfolio.html#dotfiles">
+              <h3>Dotfiles</h3>
+              <p>Arch Linux e Hyprland da weeb, pieni di kaomoji uwu</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Esperienze passate <span lang="ja" aria-hidden="true">経歴</span></h2>
+        <div class="corpo">
+          <div class="anteprime">
+            <a class="anteprima" href="portfolio.html#kabum">
+              <h3>Cube Snake</h3>
+              <p>Tirocinio formativo, 2023–2024</p>
+            </a>
+            <a class="anteprima" href="portfolio.html#arte-3d">
+              <h3>3D Art</h3>
+              <p>Modellazione, rigging e texture painting</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="vetro">
+        <h2 class="fascia">Studi <span lang="ja" aria-hidden="true">学歴</span></h2>
+        <div class="corpo">
+          <ol class="studi">
+            <li>
+              <span class="periodo">In corso</span>
+              <div>
+                <h3>Laurea triennale in Informatica</h3>
+                <p>Università degli Studi di Bari Aldo Moro, dal 2025.</p>
+              </div>
+            </li>
+            <li>
+              <span class="periodo">2026</span>
+              <div>
+                <h3>Certificato LIS base</h3>
+                <p>Lingua dei Segni Italiana, livello base, rilasciato dall'Università di Bari.</p>
+              </div>
+            </li>
+            <li>
+              <span class="periodo">2022–2024</span>
+              <div>
+                <h3>Diploma di Tecnico Superiore</h3>
+                <p>ITS Academy Apulia Digital, percorso in 3D Art nell'area Tecnologie dell'informazione e della comunicazione. Livello 5 EQF.</p>
+              </div>
+            </li>
+            <li>
+              <span class="periodo">2016–2021</span>
+              <div>
+                <h3>Diploma di Liceo Artistico</h3>
+                <p>Indirizzo audiovisivo e multimediale, all'I.S.S. V. Calò di Taranto.</p>
+              </div>
+            </li>
+            <li>
+              <span class="periodo">2020</span>
+              <div>
+                <h3>Inglese B2</h3>
+                <p>Certificazione ESOL International, livello CEFR B2.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="piede">
+    <ul class="bollini" aria-label="Fatto con">
+      <li><b>Arch</b><span>Linux</span></li>
+      <li><b>Hypr</b><span>land</span></li>
+      <li><b>HTML</b><span>+ CSS</span></li>
+    </ul>
+    <span>© 2026 Frankie Zambetta. Ultimo aggiornamento: dicembre 2026 <span class="kao" aria-hidden="true">(◕‿◕✿)</span></span>
+  </footer>
+</body>
+</html>
