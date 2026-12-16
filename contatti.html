@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sicurezza: il sito può caricare solo i propri file (niente script o stili da altri siti)
+       e non dice ai siti esterni da quale pagina arriva chi clicca un link -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="darkreader-lock">
+  <title>Contatti di Frankie Zambetta</title>
+  <meta name="description" content="Come contattare Frankie Zambetta.">
+  <!-- Anteprima quando il link viene condiviso (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frankie Zambetta">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Contatti di Frankie Zambetta">
+  <meta property="og:description" content="Come contattare Frankie Zambetta.">
+  <meta property="og:url" content="https://frankiemiku.github.io/contatti.html">
+  <meta property="og:image" content="https://frankiemiku.github.io/img/anteprima.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frankie Zambetta in una finestra di terminale verde acqua e rosa con la mia foto e una kaomoji diavoletto: whoami, network security, Linux, CTF e ACCESS GRANTED.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://frankiemiku.github.io/contatti.html">
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="script.js?v=18" defer></script>
+</head>
+<body>
+  <nav class="vetro barra" aria-label="Pagine del sito">
+    <a class="marchio" href="index.html" aria-label="Frankie Zambetta"><img src="img/favicon.svg" alt=""><span>Frankie Zambetta</span><small lang="ja">ホームページ</small></a>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contatti.html" aria-current="page">Contatti</a>
+  </nav>
+
+  <!-- Nastro scorrevole: il testo è ripetuto due volte per un giro senza stacchi -->
+  <div class="nastro" aria-hidden="true"><div><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span></div></div>
+
+  <main class="pagina stretta">
+    <header class="intestazione">
+      <h1>Contatti</h1>
+      <p>Il modo più semplice per raggiungermi è l'email. Mi trovi anche su LinkedIn.</p>
+    </header>
+
+    <section class="vetro">
+      <h2 class="fascia">Contatta Frankie <span lang="ja" aria-hidden="true">連絡</span></h2>
+      <div class="corpo">
+        <p>Scrivimi per un progetto, una CTF o una game jam da fare insieme. <span class="kao" aria-hidden="true">(•ω•)ノ</span></p>
+        <a class="email" href="mailto:frankiezambetta@proton.me">frankiezambetta<wbr>@proton.me</a>
+        <div class="bottoni">
+          <a class="bottone pieno" href="mailto:frankiezambetta@proton.me">Scrivi un'email</a>
+          <button class="bottone" id="copia" type="button" data-email="frankiezambetta@proton.me">Copia l'email</button>
+          <a class="bottone" href="https://www.linkedin.com/in/frankie-zambetta-75b3991b8/" rel="me">LinkedIn</a>
+        </div>
+        <p class="esito" id="esito" role="status"></p>
+        <p>Se ti piace quello che faccio, puoi offrirmi un ramen su Ko-fi. <span class="kao" aria-hidden="true">(っ˘ڡ˘ς)</span></p>
+        <div class="bottoni">
+          <a class="bottone" href="https://ko-fi.com/frankiezambetta">Ko-fi</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <ul class="bollini" aria-label="Bollini">
+      <li><b>Arch</b><span>Linux</span></li>
+      <li><b>Hypr</b><span>land</span></li>
+      <li><b>HTML</b><span>+ CSS</span></li>
+      <li><a class="bollino" href="https://ko-fi.com/frankiezambetta" aria-label="Offrimi un ramen su Ko-fi"><b>Ko-fi</b><span>ramen</span></a></li>
+    </ul>
+    <span>© 2026 Frankie Zambetta. Ultimo aggiornamento: dicembre 2026 <span class="kao" aria-hidden="true">(◕‿◕✿)</span></span>
+  </footer>
+</body>
+</html>

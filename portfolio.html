@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sicurezza: il sito può caricare solo i propri file (niente script o stili da altri siti)
+       e non dice ai siti esterni da quale pagina arriva chi clicca un link -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="darkreader-lock">
+  <title>Portfolio di Frankie Zambetta</title>
+  <meta name="description" content="I lavori di Frankie Zambetta: progetti di informatica ed esperienze passate nel 3D.">
+  <!-- Anteprima quando il link viene condiviso (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frankie Zambetta">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Portfolio di Frankie Zambetta">
+  <meta property="og:description" content="I lavori di Frankie Zambetta: progetti di informatica ed esperienze passate nel 3D.">
+  <meta property="og:url" content="https://frankiemiku.github.io/portfolio.html">
+  <meta property="og:image" content="https://frankiemiku.github.io/img/anteprima.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frankie Zambetta in una finestra di terminale verde acqua e rosa con la mia foto e una kaomoji diavoletto: whoami, network security, Linux, CTF e ACCESS GRANTED.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://frankiemiku.github.io/portfolio.html">
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="script.js?v=18" defer></script>
+</head>
+<body>
+  <nav class="vetro barra" aria-label="Pagine del sito">
+    <a class="marchio" href="index.html" aria-label="Frankie Zambetta"><img src="img/favicon.svg" alt=""><span>Frankie Zambetta</span><small lang="ja">ホームページ</small></a>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html" aria-current="page">Portfolio</a>
+    <a href="contatti.html">Contatti</a>
+  </nav>
+
+  <!-- Nastro scorrevole: il testo è ripetuto due volte per un giro senza stacchi -->
+  <div class="nastro" aria-hidden="true"><div><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span><span><b>★</b> ようこそ! (^▽^)/ Benvenutə sul mio sito <b>★</b> Informatica all'Università di Bari <b>★</b> Cybersecurity e sicurezza di rete <b>★</b> Arch Linux + Hyprland <b>★</b> Game jam e CTF <b>★</b> Nuovi progetti in arrivo</span></div></div>
+
+  <main class="pagina">
+    <header class="intestazione">
+      <h1>Portfolio</h1>
+      <p>In cima ci sono i progetti di informatica. Più in basso, i lavori del mio percorso nel 3D, prima dell'università.</p>
+    </header>
+
+    <section class="vetro">
+      <h2 class="fascia">Progetti di informatica <span lang="ja" aria-hidden="true">作品</span></h2>
+      <div class="corpo">
+        <article class="lavoro" id="sugoikeys">
+          <div>
+            <h3>SugoiKeys <span class="kao" aria-hidden="true">(•ω•)ﾉ</span></h3>
+            <p class="periodo">Progetto personale, 2026</p>
+            <p>Una tastiera per iPhone che ho fatto per studiare il giapponese: mentre scrivo in italiano, sopra i tasti compare la traduzione in romaji, kana o kanji. Si può scrivere anche trascinando il dito e ci sono le kaomoji.</p>
+            <p>Non chiede l'accesso completo, quindi non ha internet: il dizionario l'ho ricavato da Wiktionary con uno script in Python e sta tutto dentro l'app.</p>
+            <figure class="schermate">
+              <img src="img/sugoikeys-kaomoji.webp?v=1" width="960" height="600" loading="lazy" alt="SugoiKeys col tema chiaro: la tastiera delle kaomoji, divise per categoria.">
+              <img src="img/sugoikeys-tasti.webp?v=1" width="960" height="600" loading="lazy" alt="SugoiKeys col tema scuro: i tasti verde scuro con maiuscole e invio rosa.">
+              <figcaption>La tastiera delle kaomoji col tema chiaro e i tasti col tema scuro.</figcaption>
+            </figure>
+            <ul class="etichette" aria-label="Strumenti">
+              <li>Swift</li>
+              <li>SwiftUI</li>
+              <li>Python</li>
+              <li>GitHub Actions</li>
+            </ul>
+            <p><a class="esterno" href="https://github.com/frankiemiku/sugoikeys">SugoiKeys su GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="lavoro" id="dotfiles">
+          <div>
+            <h3>Dotfiles <span class="kao" aria-hidden="true">(｡•ᴗ•｡)ﾉ</span></h3>
+            <p class="periodo">Progetto personale, 2026</p>
+            <p>Dotfiles da weeb per il mio Arch Linux con Hyprland: kaomoji ovunque perché mi piacciono uwu, spazi di lavoro numerati in giapponese e la mia palette argento, verde acqua e rosa su barra, terminale, menu delle app, notifiche e schermata di blocco.</p>
+            <p>Ci sono due temi, SugoiLight e SugoiDark: ogni programma ha un file di colori per ciascuno. Un comando che ho scritto in Bash collega quelli giusti e fa cambiare tema a tutto il desktop insieme. I file stanno in un repository su GitHub e GNU Stow li collega nella home, così su un altro computer si installano in pochi minuti.</p>
+            <figure class="schermate">
+              <img src="img/dotfiles-desktop.webp?v=2" width="960" height="600" loading="lazy" alt="Il mio desktop col tema SugoiLight: barra argento con gli spazi di lavoro in giapponese e un terminale con le informazioni del sistema, ognuna con una faccina.">
+              <img src="img/dotfiles-blocco.webp?v=2" width="960" height="600" loading="lazy" alt="La schermata di blocco: ora, data in italiano, la mia foto e il campo della password.">
+              <figcaption>Il desktop col tema SugoiLight e la schermata di blocco.</figcaption>
+            </figure>
+            <ul class="etichette" aria-label="Strumenti">
+              <li>Hyprland</li>
+              <li>Lua</li>
+              <li>Bash</li>
+              <li>CSS</li>
+              <li>GNU Stow</li>
+            </ul>
+            <p><a class="esterno" href="https://github.com/frankiemiku/dotfiles">I miei dotfiles su GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="lavoro" id="sugoi-theme">
+          <div>
+            <h3>Sugoi Theme <span class="kao" aria-hidden="true">(◕‿◕)</span></h3>
+            <p class="periodo">Progetto personale, 2026</p>
+            <p>Il mio stile Sugoi anche in VS Code, chiaro e scuro: SugoiLight e SugoiDark. L'ho pubblicato sul Marketplace di Microsoft, quindi chiunque può installarlo dalle estensioni.</p>
+            <figure class="schermate">
+              <img src="img/sugoi-theme-scuro.webp?v=1" width="960" height="600" loading="lazy" alt="VS Code con SugoiDark: editor scuro, barra in alto verde acqua e barra di stato rosa.">
+              <img src="img/sugoi-theme-chiaro.webp?v=1" width="960" height="600" loading="lazy" alt="VS Code con SugoiLight: editor chiaro argento con gli stessi accenti verde acqua e rosa.">
+              <figcaption>SugoiDark e SugoiLight.</figcaption>
+            </figure>
+            <ul class="etichette" aria-label="Strumenti">
+              <li>VS Code</li>
+              <li>JSON</li>
+            </ul>
+            <p><a class="esterno" href="https://marketplace.visualstudio.com/items?itemName=frankiemiku.sugoi-theme">Sugoi Theme sul Marketplace</a></p>
+            <p><a class="esterno" href="https://github.com/frankiemiku/sugoi-theme">Sugoi Theme su GitHub</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="vetro">
+      <h2 class="fascia">Esperienze passate <span lang="ja" aria-hidden="true">経歴</span></h2>
+      <div class="corpo">
+        <article class="lavoro" id="kabum">
+          <div>
+            <h3>Cube Snake</h3>
+            <p class="periodo">Tirocinio formativo da Kabum, a Bari, da novembre 2023 a marzo 2024</p>
+            <p>Durante il tirocinio ho lavorato a Cube Snake, un videogioco in Unreal Engine 5 poi pubblicato su Steam. Ho programmato con i Blueprint e ho curato la modellazione 3D e il rigging del personaggio.</p>
+            <ul class="etichette" aria-label="Strumenti">
+              <li>Unreal Engine 5</li>
+              <li>Blueprint</li>
+              <li>Blender</li>
+              <li>Maya</li>
+            </ul>
+            <p><a class="esterno" href="https://store.steampowered.com/app/2890500/Cube_Snake/">Cube Snake su Steam</a></p>
+          </div>
+        </article>
+
+        <article class="lavoro" id="arte-3d">
+          <div>
+            <h3>3D Art</h3>
+            <p class="periodo">Prima di Informatica</p>
+            <p>Negli anni dell'ITS ho lavorato soprattutto alla modellazione di personaggi, ambienti e oggetti, insieme a rigging e texture painting. I lavori di quel periodo sono su ArtStation.</p>
+            <ul class="etichette" aria-label="Strumenti">
+              <li>Blender</li>
+              <li>Maya</li>
+              <li>ZBrush</li>
+              <li>Substance Painter</li>
+              <li>Photoshop</li>
+            </ul>
+            <p><a class="esterno" href="https://www.artstation.com/frankie3dartist">I miei lavori su ArtStation</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="diavoletto" aria-hidden="true"><span>(｀∀´)Ψ</span><b>ACCESS GRANTED</b></div>
+
+  <footer class="piede">
+    <ul class="bollini" aria-label="Bollini">
+      <li><b>Arch</b><span>Linux</span></li>
+      <li><b>Hypr</b><span>land</span></li>
+      <li><b>HTML</b><span>+ CSS</span></li>
+      <li><a class="bollino" href="https://ko-fi.com/frankiezambetta" aria-label="Offrimi un ramen su Ko-fi"><b>Ko-fi</b><span>ramen</span></a></li>
+    </ul>
+    <span>© 2026 Frankie Zambetta. Ultimo aggiornamento: dicembre 2026 <span class="kao" aria-hidden="true">(◕‿◕✿)</span></span>
+  </footer>
+</body>
+</html>

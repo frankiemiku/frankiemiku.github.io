@@ -1,0 +1,522 @@
+/* ========== 1. FONT E COLORI ========== */
+@font-face {
+  font-family: "Anybody";
+  src: url("font/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("font/atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Cambia un colore qui e cambia in tutto il sito.
+   Palette delle vecchie copertine vocaloid: grigio argento, verde acqua, rosa acceso. */
+:root {
+  color-scheme: light only; /* il sito è solo chiaro: i browser non lo scuriscono da soli */
+  --fondo: #eceff2;          /* grigio argento */
+  --carta: #fff;             /* pannelli */
+  --carta-2: #f6f8f9;        /* celle e riquadri interni */
+  --testo: #22282e;
+  --grigio: #5f6b75;         /* testo secondario */
+  --grafite: #3a4148;
+  --acqua: #39c5bb;          /* verde acqua: fasce, riempimenti */
+  --acqua-chiaro: #dff4f2;
+  --acqua-scuro: #0f756e;    /* verde acqua leggibile come testo */
+  --rosa: #e12885;           /* rosa acceso: accenti */
+  --rosa-chiaro: #fde6f1;
+  --linea: #cfd7dd;
+  /* Ombra "dura", senza sfocatura: rétro anni 2000 e insieme molto attuale */
+  --ombra: 4px 4px 0 rgb(57 197 187 / 0.35);
+  --mono: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  --raggio: 6px;          /* angoli dei pannelli */
+  --raggio-piccolo: 3px;  /* angoli di bottoni, etichette, celle */
+  --spazio: 18px;
+}
+
+/* Le estensioni "dark mode" (es. Noir) lasciano stare i siti che hanno
+   già una versione scura. Questo blocco dice "ce l'ho", ma tiene gli stessi
+   colori chiari: così il sito resta come l'abbiamo disegnato. */
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #eceff2; --carta: #fff; --testo: #22282e; }
+}
+
+/* ========== 2. BASE ========== */
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; background: var(--fondo); -webkit-text-size-adjust: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 12px clamp(12px, 3vw, 32px) 28px;
+  font: 400 1rem/1.6 "Atkinson", system-ui, sans-serif;
+  color: var(--testo);
+}
+
+main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; counter-reset: blocco; }
+
+/* Titoli in Atkinson: Anybody largo resta solo per le scritte in maiuscolo */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance; /* titoli: righe di lunghezza simile */
+}
+/* Testi: evita la parola sola sull'ultima riga */
+p, li, td, dd { text-wrap: pretty; }
+
+a { color: var(--acqua-scuro); text-underline-offset: 3px; }
+a:hover { color: var(--rosa); }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+::selection { background: var(--rosa); color: #fff; }
+
+/* ========== 3. SFONDO ========== */
+/* Un livello fisso dietro a tutto: retino a puntini (come nei manga),
+   una fascia chiara in diagonale e un alone verde acqua */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(rgb(57 197 187 / 0.22) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(115deg, transparent 58%, rgb(255 255 255 / 0.6) 58%, rgb(255 255 255 / 0.6) 72%, transparent 72%),
+    radial-gradient(60vw 50vh at 0% 0%, rgb(57 197 187 / 0.16), transparent 70%),
+    var(--fondo);
+}
+
+/* ========== 4. PANNELLI ========== */
+/* Pannelli bianchi pieni con ombra dura. Niente sfocatura:
+   costerebbe molto al processore e qui non si vedrebbe. */
+.vetro {
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio);
+  background:
+    radial-gradient(360px circle at var(--x, 30%) var(--y, -20%), rgb(57 197 187 / 0.07), transparent 70%),
+    var(--carta);
+  box-shadow: var(--ombra);
+}
+
+/* Barra del titolo di ogni blocco, come le finestre dei siti anni 2000:
+   numero in rosa, titolo, scritta in giapponese e tre "pulsanti" finti */
+.fascia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -1px -1px 0;
+  padding: 7px 12px;
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.16) 0 6px, transparent 6px 12px),
+    var(--acqua);
+  color: #08302d;
+  font: 700 0.75rem/1.3 "Anybody", system-ui, sans-serif;
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  counter-increment: blocco;
+}
+.fascia::before {
+  content: counter(blocco, decimal-leading-zero);
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--rosa);
+  color: #fff;
+  font: 600 0.6875rem/1.4 var(--mono);
+  letter-spacing: 0;
+}
+.fascia::after {
+  content: "";
+  flex: none;
+  width: 34px;
+  height: 10px;
+  margin-left: auto;
+  background: radial-gradient(circle, #fff 3px, transparent 3.5px) 0 50% / 12px 10px repeat-x;
+  opacity: 0.85;
+}
+.fascia span {
+  color: #0b4d48;
+  font: 500 0.75rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  white-space: nowrap; /* il giapponese non va mai a capo */
+  opacity: 0.75;
+}
+.corpo { padding: 16px 18px 18px; }
+.corpo > * + * { margin-top: 12px; }
+.corpo p { max-width: 66ch; }
+
+/* ========== 5. BARRA IN ALTO E NASTRO ========== */
+.barra {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 12px;
+  padding: 6px;
+  border-radius: var(--raggio);
+  background: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  view-transition-name: barra;
+}
+.barra a {
+  padding: 7px 14px;
+  border-radius: var(--raggio-piccolo);
+  color: var(--testo);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.barra a:hover { background: var(--acqua-chiaro); color: var(--testo); }
+.barra a[aria-current] { background: var(--rosa); color: #fff; }
+.barra .marchio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  padding-left: 8px;
+  font-weight: 700;
+}
+.marchio img { width: 22px; height: 22px; }
+.marchio small { color: var(--rosa); font: 500 0.6875rem system-ui, sans-serif; letter-spacing: 0.05em; }
+.barra .marchio:hover { background: none; }
+@media (max-width: 560px) { .marchio span, .marchio small { display: none; } }
+
+/* Striscia sfocata in cima alla finestra, dietro la barra.
+   Copre lo spazio sopra la barra: chi scorre non vede più i contenuti
+   "tagliati" passare lì, ma una sfumatura morbida. Sfuma verso il basso. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9; /* sotto la barra (10), sopra i contenuti */
+  height: 76px;
+  pointer-events: none;
+  background: linear-gradient(rgb(236 239 242 / 0.85), rgb(236 239 242 / 0));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* Nastro che scorre sotto la barra, come i <marquee> dei vecchi siti */
+.nastro {
+  overflow: hidden;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto 20px;
+  padding: 4px 0;
+  border-block: 1px dashed var(--acqua);
+  color: var(--grafite);
+  font: 0.75rem/1.4 var(--mono);
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.nastro div { display: inline-flex; }
+.nastro span { padding-right: 2em; }
+.nastro b { color: var(--rosa); font-weight: 400; }
+
+/* ========== 6. BOTTONI E DETTAGLI ========== */
+.bottoni { display: flex; flex-wrap: wrap; gap: 10px; }
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1px solid var(--acqua-scuro);
+  border-radius: var(--raggio-piccolo);
+  background: var(--carta);
+  box-shadow: 2px 2px 0 var(--acqua);
+  color: var(--acqua-scuro);
+  font: 600 0.9375rem/1.2 "Atkinson", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+/* Al passaggio il bottone "si alza", al clic "si preme" */
+.bottone:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--acqua); color: var(--acqua-scuro); }
+.bottone:active { transform: translate(2px, 2px); box-shadow: none; }
+.bottone.pieno { border-color: #b51c6a; background: var(--rosa); box-shadow: 2px 2px 0 #b51c6a; color: #fff; }
+.bottone.pieno:hover { box-shadow: 3px 3px 0 #b51c6a; color: #fff; }
+.esito { min-height: 1.4em; color: var(--rosa); font-size: 0.875rem; font-weight: 600; }
+.esito:empty { min-height: 0; margin-top: 0; } /* vuoto: non lascia un buco */
+.bottoni.impilati { display: grid; } /* nella colonna stretta, uno sotto l'altro */
+
+/* Link verso altri siti: testo sottolineato con una freccetta, niente bottone */
+.esterno { font-size: 0.9375rem; font-weight: 600; text-decoration-thickness: 1px; }
+.esterno::after { content: "↗"; display: inline-block; margin-left: 0.25em; color: var(--rosa); } /* inline-block: la freccia non viene sottolineata */
+
+/* Parole da non spezzare mai, come "C++" (il browser andrebbe a capo dopo il "+") */
+.unito { white-space: nowrap; }
+
+/* Kaomoji: in rosa e mai spezzate a metà riga */
+.kao { color: var(--rosa); white-space: nowrap; }
+
+/* Adesivo diavoletto che cade nel Portfolio: si vede solo con l'animazione (sezione 10) */
+.diavoletto { display: none; }
+
+.etichette { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.etichette li {
+  padding: 1px 7px;
+  border: 1px solid var(--rosa);
+  border-radius: var(--raggio-piccolo);
+  background: var(--rosa-chiaro);
+  color: #b51c6a;
+  font: 600 0.6875rem/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Campo stile "barra degli indirizzi": in monospace, come in un terminale */
+.campo {
+  padding: 8px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio-piccolo);
+  background: var(--carta-2);
+  color: var(--acqua-scuro);
+  font: 0.875rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.campo::before { content: "> "; color: var(--rosa); }
+
+.secondario { color: var(--grigio); }
+
+/* ========== 7. HOME: PROFILO ========== */
+.profilo { display: grid; align-content: start; gap: var(--spazio); align-items: start; }
+/* Il contatore dei blocchi continua da una colonna all'altra: niente numeri doppi in Home */
+.colonna { display: grid; gap: var(--spazio); min-width: 0; }
+@media (min-width: 880px) {
+  .profilo { grid-template-columns: 300px minmax(0, 1fr); }
+}
+
+.identita { display: flex; align-items: center; gap: 14px; }
+.identita h1 { font-size: 1.375rem; }
+.identita p { color: var(--grigio); font-size: 0.9375rem; line-height: 1.4; }
+
+/* Avatar: la foto è uno sfondo CSS, non un <img>. Così il browser non offre
+   "Salva immagine", "Apri in una nuova scheda", il trascinamento
+   o la pressione lunga su iPhone. Il file online è solo 128×128. */
+.avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--raggio);
+  background: var(--acqua) url("img/avatar.jpg") center / cover no-repeat;
+  box-shadow: 3px 3px 0 var(--rosa);
+  -webkit-touch-callout: none; /* niente menu con la pressione lunga su iPhone */
+  user-select: none;
+}
+
+.dati { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.875rem; }
+.dati dt { color: var(--grigio); }
+.dati dd { font-weight: 600; }
+
+/* Tabella degli interessi */
+.tabella { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin: -6px 0; }
+.tabella th, .tabella td { padding: 10px 14px; vertical-align: top; text-align: left; }
+.tabella th {
+  width: 32%;
+  border-left: 3px solid var(--acqua);
+  border-radius: var(--raggio-piccolo) 0 0 var(--raggio-piccolo);
+  background: var(--acqua-chiaro);
+  color: var(--acqua-scuro);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.tabella td { border-radius: 0 var(--raggio-piccolo) var(--raggio-piccolo) 0; background: var(--carta-2); font-size: 0.9375rem; }
+@media (max-width: 440px) {
+  .tabella th, .tabella td { display: block; width: auto; }
+  .tabella th { border-radius: var(--raggio-piccolo) var(--raggio-piccolo) 0 0; }
+  .tabella td { border-radius: 0 0 var(--raggio-piccolo) var(--raggio-piccolo); }
+}
+
+/* Anteprime dei lavori */
+.anteprime {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+.anteprima {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio-piccolo);
+  background: var(--carta);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.anteprima:hover { transform: translate(-2px, -2px); border-color: var(--acqua); box-shadow: var(--ombra); color: inherit; }
+.anteprima h3 { margin: 0 0 2px; font-size: 1rem; }
+.anteprima p { color: var(--grigio); font-size: 0.875rem; }
+/* Icona del progetto a sinistra, testo a destra */
+.con-icona { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; }
+.con-icona img { display: block; width: 40px; height: 40px; }
+.icona-app { border-radius: var(--raggio); } /* l'icona della tastiera è quadrata: angoli come un'app */
+
+/* Studi */
+.studi { display: grid; gap: 14px; padding: 0; list-style: none; }
+.studi li { display: grid; gap: 2px 16px; }
+.studi li + li { padding-top: 14px; border-top: 1px dashed var(--linea); }
+.studi h3 { font-size: 1rem; }
+.studi p { color: var(--grigio); font-size: 0.9375rem; }
+.periodo { color: var(--acqua-scuro); font: 600 0.8125rem/1.6 var(--mono); }
+@media (min-width: 600px) { .studi li { grid-template-columns: 92px 1fr; } }
+
+/* ========== 8. PAGINE INTERNE ========== */
+.pagina { display: grid; align-content: start; gap: var(--spazio); max-width: 900px; }
+.pagina.stretta { max-width: 640px; }
+.intestazione { padding: 12px 4px 4px; }
+.intestazione h1 { font-size: 1.75rem; }
+.intestazione p { max-width: 60ch; margin-top: 6px; color: var(--grigio); }
+
+.corpo .vuoto {
+  max-width: none;
+  padding: 18px;
+  border: 1px dashed var(--acqua);
+  border-radius: var(--raggio-piccolo);
+  background: var(--carta-2);
+  color: var(--grigio);
+  font-size: 0.9375rem;
+}
+
+.lavoro {
+  display: grid;
+  gap: 16px 24px;
+  padding: 14px;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio-piccolo);
+  background: var(--carta-2);
+  scroll-margin-top: 88px; /* lascia spazio alla barra quando si arriva qui */
+}
+.lavoro > div > * + * { margin-top: 10px; }
+.lavoro h3 { font-size: 1.125rem; }
+.lavoro p { font-size: 0.9375rem; }
+/* Nel Portfolio il periodo è lungo: niente monospace, va a capo meglio */
+.lavoro .periodo { margin-top: 2px; font: 600 0.875rem/1.5 "Atkinson", system-ui, sans-serif; }
+
+/* Screenshot dei dotfiles: due immagini con ombra dura, una sotto l'altra sul telefono */
+.schermate { display: grid; gap: 10px; }
+.schermate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linea);
+  border-radius: var(--raggio-piccolo);
+  box-shadow: 3px 3px 0 var(--acqua);
+}
+.schermate figcaption { color: var(--grigio); font-size: 0.875rem; }
+@media (min-width: 600px) { .schermate { grid-template-columns: 1fr 1fr; } .schermate figcaption { grid-column: 1 / -1; } }
+
+.email {
+  display: block;
+  font: 600 1.125rem/1.3 "Anybody", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+/* ========== 9. PIÈ DI PAGINA ========== */
+.piede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: 100%;
+  max-width: 1080px;
+  margin: 32px auto 0;
+  padding: 14px 4px 0;
+  border-top: 1px dashed var(--linea);
+  color: var(--grigio);
+  font: 0.75rem/1.6 var(--mono);
+}
+
+/* Bollini 88×31, i "badge" che si mettevano in fondo ai siti personali */
+.bollini { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.bollini li {
+  display: flex;
+  width: 88px;
+  height: 31px;
+  overflow: hidden;
+  border: 1px solid var(--grafite);
+  font: 700 0.625rem/1 var(--mono);
+  text-transform: uppercase;
+}
+.bollini b, .bollini span { display: grid; place-items: center; }
+.bollini b { padding: 0 6px; background: var(--acqua); color: #08302d; }
+.bollini li:nth-child(even) b { background: var(--rosa); color: #fff; }
+.bollini span { flex: 1; background: var(--carta); color: var(--grafite); }
+/* Il bollino di Ko-fi è un link: occupa tutto il bollino e si illumina al passaggio */
+.bollino { display: flex; flex: 1; color: inherit; text-decoration: none; }
+.bollino:hover span, .bollino:focus-visible span { background: var(--acqua); color: #08302d; }
+
+/* ========== 10. MOVIMENTO (solo per chi non lo ha disattivato) ========== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Passaggio animato tra una pagina e l'altra */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 0.35s; }
+
+  /* Il nastro scorre all'infinito; si ferma col mouse sopra */
+  .nastro div { animation: scorri 40s linear infinite; }
+  .nastro:hover div { animation-play-state: paused; }
+  @keyframes scorri { to { transform: translateX(-50%); } }
+
+  /* I blocchi salgono appena, uno dopo l'altro */
+  main .vetro { animation: entra 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .colonna > :nth-child(2), .pagina > :nth-child(2) { animation-delay: 0.06s; }
+  .colonna > :nth-child(3), .pagina > :nth-child(3) { animation-delay: 0.12s; }
+  .colonna > :nth-child(4), .pagina > :nth-child(4) { animation-delay: 0.18s; }
+  .colonna > :nth-child(5) { animation-delay: 0.24s; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+
+  /* Il lavoro aperto da un'anteprima si illumina un attimo */
+  .lavoro:target { animation: arrivo 1.6s ease-out 0.3s backwards; }
+  @keyframes arrivo { from { box-shadow: 0 0 0 3px var(--rosa); } }
+
+  /* Portfolio: l'adesivo diavoletto cade dal cielo, rimbalza al centro e sparisce.
+     Si muovono solo transform e opacity, che costano poco anche al Celeron. */
+  .diavoletto {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 10;
+    padding: 12px 22px 10px;
+    background: var(--testo);
+    color: #ff5fa8;
+    border-radius: var(--raggio-piccolo);
+    box-shadow: 6px 6px 0 var(--rosa);
+    pointer-events: none; /* non blocca i clic sui bottoni sotto */
+    animation: diavoletto 2.8s cubic-bezier(0.3, 0.7, 0.4, 1) 0.4s both;
+  }
+  .diavoletto span { font: 700 2rem/1.2 system-ui, sans-serif; white-space: nowrap; }
+  .diavoletto b { color: var(--acqua); font: 700 0.75rem/1 var(--mono); letter-spacing: 0.08em; }
+  @keyframes diavoletto {
+    0%   { transform: translate(-50%, -50%) translateY(-70vh) rotate(-25deg); opacity: 1; }
+    28%  { transform: translate(-50%, -50%) rotate(6deg); }
+    34%  { transform: translate(-50%, -50%) rotate(6deg) scale(1.12, 0.88); }
+    42%  { transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
+    78%  { transform: translate(-50%, -50%) rotate(-6deg); opacity: 1; }
+    100% { transform: translate(-50%, -50%) translateY(-24px) rotate(-6deg) scale(0.7); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
